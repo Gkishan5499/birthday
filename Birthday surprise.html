@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Birthday surprise</title>
+<meta name="claude:search" content="An animated birthday greeting page. Add a name and photo, pop floating balloons, and cut a cake with candles to set off confetti. A festive party card or e-card.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f6;--ink:#3b1247;--card:#ffffff;--pink:#e0336f;--gold:#ffb627;--teal:#12a5a5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0f38;--ink:#ffeaf4;--card:#421a55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a0f38;--ink:#ffeaf4;--card:#421a55;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Nunito,sans-serif;text-align:center;overflow-x:hidden}
+main{position:relative;z-index:2;max-width:30rem;margin:auto;padding:1.5rem 1rem}
+h1{font:400 clamp(2.2rem,10vw,3.6rem)/1.35 Pacifico,cursive;margin:0 0 1rem;overflow-wrap:anywhere}
+#frame{display:block;width:13rem;height:13rem;margin:auto;border-radius:50%;border:8px solid var(--gold);background:var(--card);overflow:hidden;cursor:pointer;animation:bob 4s ease-in-out infinite}
+#frame img{width:100%;height:100%;object-fit:cover}
+#frame span{display:grid;place-items:center;height:100%;font-weight:700}
+input[type=file]{position:absolute;opacity:0;width:1px}
+input[type=file]:focus-visible+#frame,button:focus-visible,#name:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#name{margin:1.2rem 0;padding:.6rem 1rem;border-radius:2rem;border:2px solid var(--pink);background:var(--card);color:var(--ink);font:inherit;text-align:center;width:14rem}
+svg{width:100%;max-width:20rem;overflow:visible}
+button#cut{font:700 1.1rem Nunito,sans-serif;padding:.8rem 2rem;border:0;border-radius:2rem;background:var(--pink);color:#fff;cursor:pointer}
+#slice,#knife{transition:transform .9s ease,opacity .3s}
+#knife{opacity:0;transform:translateY(-90px)}
+.go #knife{opacity:1;transform:translateY(55px)}
+.done #knife{opacity:0}
+.done #slice{transform:translate(38px,22px) rotate(9deg)}
+.flame{animation:flick .25s alternate infinite;transform-box:fill-box;transform-origin:bottom}
+.go .flame{display:none}
+#wish{min-height:3rem;font-weight:700;font-size:1.2rem}
+.balloon{position:fixed;bottom:-140px;width:56px;height:70px;border:0;padding:0;border-radius:50%;cursor:pointer;z-index:1;opacity:.9;animation:rise linear infinite}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:55px;background:var(--ink)}
+.bit{position:fixed;top:-12px;width:9px;height:14px;z-index:3;pointer-events:none;animation:fall linear forwards}
+@keyframes rise{to{transform:translate(30px,calc(-100vh - 280px))}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes flick{to{transform:scale(.8,1.2)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.balloon{bottom:20px;z-index:0;opacity:.4}}
+#card{box-sizing:border-box;width:min(22rem,90vw);padding:2rem 1.5rem;border:4px double var(--gold);border-radius:1rem;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 1rem 3rem #0006}
+#card[open]{animation:pop .7s ease}
+#card::backdrop{background:#2a0f38b3}
+#card h2{font:400 2rem/1.4 Pacifico,cursive;color:var(--pink);margin:.5rem 0;overflow-wrap:anywhere}
+#card button{font:700 1rem Nunito,sans-serif;padding:.6rem 1.5rem;border:0;border-radius:2rem;background:var(--pink);color:#fff;cursor:pointer}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+</style></head><body>
+<main>
+<h1 id="title">Happy Birthday!</h1>
+<input type="file" id="file" accept="image/*">
+<label for="file" id="frame"><span>📷 Add a photo</span></label>
+<input id="name" placeholder="Type the birthday name" aria-label="Birthday name" maxlength="30">
+<div id="stage">
+<svg viewBox="0 0 240 190" role="img" aria-label="Birthday cake with candles">
+<defs>
+<clipPath id="a"><path d="M0 0H140V190H0ZM185 0H240V190H185Z"/></clipPath>
+<clipPath id="b"><rect x="140" width="45" height="190"/></clipPath>
+<g id="c">
+<rect x="35" y="105" width="170" height="65" rx="8" fill="#8a4b32"/>
+<rect x="35" y="132" width="170" height="10" fill="#ffd9a8"/>
+<path d="M35 113q0-8 8-8H197q8 0 8 8v8q-10 14-21 0q-11 16-22 0q-10 12-21 0q-11 18-22 0q-10 12-21 0q-11 16-22 0q-10 12-21 0q-11 12-20 0Z" fill="#ff6fa5"/>
+<g fill="#12a5a5"><rect x="70" y="68" width="8" height="38"/><rect x="116" y="68" width="8" height="38"/><rect x="162" y="68" width="8" height="38"/></g>
+<g fill="#ffb627"><ellipse class="flame" cx="74" cy="58" rx="6" ry="10"/><ellipse class="flame" cx="120" cy="58" rx="6" ry="10"/><ellipse class="flame" cx="166" cy="58" rx="6" ry="10"/></g>
+</g>
+</defs>
+<ellipse cx="120" cy="172" rx="110" ry="10" fill="#c9b6d3"/>
+<use href="#c" clip-path="url(#a)"/>
+<g id="slice" style="transform-origin:162px 150px"><use href="#c" clip-path="url(#b)"/></g>
+<g id="knife"><path d="M137 20h8v75l-8-14Z" fill="#dfe6ee" stroke="#667"/><rect x="136" y="-10" width="10" height="32" rx="4" fill="#3b1247" stroke="#fff"/></g>
+</svg>
+</div>
+<p id="wish" aria-live="polite">Make a wish, then cut the cake.</p>
+<button id="cut">Cut the cake 🎂</button>
+</main>
+<dialog id="card" aria-labelledby="to">
+<div style="font-size:2.5rem">🎈🎂🎁</div>
+<h2 id="to">Dear friend,</h2>
+<p>Happy birthday! May your year be full of laughter, good health and dreams that come true. You make every day brighter, and today is all yours.</p>
+<p>With lots of love 💖</p>
+<button onclick="this.closest('dialog').close()">Close card</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id),colors=['#e0336f','#ffb627','#12a5a5','#8b5cf6','#ff7a45'];
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function setName(n){$('title').textContent=n.trim()?`Happy Birthday, ${n.trim()}!`:'Happy Birthday!'}
+function setPhoto(src){const i=new Image();i.src=src;i.alt='Birthday photo';$('frame').replaceChildren(i)}
+$('name').value=load('n')||'';setName($('name').value);
+if(load('p'))setPhoto(load('p'));
+$('name').oninput=e=>{setName(e.target.value);save('n',e.target.value)};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(i.width,i.height));c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.85);setPhoto(d);save('p',d)};i.src=r.result};r.readAsDataURL(f)};
+function confetti(x){for(let i=0;i<(x||120);i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}%;background:${colors[i%5]};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()}s`;document.body.append(b);setTimeout(()=>b.remove(),5200)}}
+for(let i=0;i<9;i++){const b=document.createElement('button');b.className='balloon';b.setAttribute('aria-label','Pop balloon');b.style.cssText=`left:${i*11+1}%;background:${colors[i%5]};animation-duration:${9+Math.random()*7}s;animation-delay:-${Math.random()*12}s`;b.onclick=()=>{confetti(15);b.style.visibility='hidden';setTimeout(()=>b.style.visibility='',3000)};document.body.append(b)}
+function song(){try{const a=new AudioContext();[392,392,440,392,523,494,392,392,440,392,587,523].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.38;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.36)})}catch(e){}}
+let cut=false,timers=[];
+$('cut').onclick=()=>{const s=$('stage');timers.forEach(clearTimeout);
+if(cut){s.className='';cut=false;$('cut').textContent='Cut the cake 🎂';$('wish').textContent='Make a wish, then cut the cake.';return}
+cut=true;s.className='go';$('cut').textContent='Light the candles again';song();
+timers=[setTimeout(()=>{s.className='go done';confetti();const n=$('name').value.trim();$('wish').textContent=`Hip hip hooray${n?', '+n:''}! May all your wishes come true. 🎉`},1100),setTimeout(()=>{$('to').textContent=`Dear ${$('name').value.trim()||'friend'},`;$('card').showModal();confetti(60)},4200)]};
+</script>
+</body></html>
